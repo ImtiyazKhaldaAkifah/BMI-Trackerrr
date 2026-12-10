@@ -1,0 +1,40 @@
+name: beratideal
+description: "BeratIdeal - aplikasi offline untuk menghitung IMT, berat ideal, dan tren berat badan. Alat edukasi, bukan alat diagnosis medis."
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: ">=3.10.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State management
+  provider: ^6.1.2
+
+  # Local database
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+
+  # Chart
+  fl_chart: ^0.69.0
+
+  # Format tanggal & angka (locale Indonesia)
+  intl: any
+
+  cupertino_icons: ^1.0.8
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+  # Code generation untuk Hive TypeAdapter
+  hive_generator: ^2.0.1
+  build_runner: ^2.4.9
+
+flutter:
+  uses-material-design: true
