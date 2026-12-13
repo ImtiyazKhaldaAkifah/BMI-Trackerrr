@@ -104,12 +104,6 @@ flutter pub get
 flutter run
 ```
 
-## Dokumentasi Tampilan
-
-Bagian ini digunakan untuk menampilkan dokumentasi visual aplikasi, mulai dari halaman utama hingga modul-modul yang tersedia.
-
-> Screenshot aplikasi akan ditambahkan seiring perkembangan implementasi.
-
 ## Status Pengembangan
 
 BeratIdeal masih dalam tahap pengembangan. Penyempurnaan dilakukan secara bertahap dengan berfokus pada fungsionalitas, konsistensi antarmuka, pengalaman pengguna, dan pengujian aplikasi.
