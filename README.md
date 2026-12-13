@@ -114,18 +114,6 @@ Bagian ini digunakan untuk menampilkan dokumentasi visual aplikasi, mulai dari h
 
 BeratIdeal masih dalam tahap pengembangan. Penyempurnaan dilakukan secara bertahap dengan berfokus pada fungsionalitas, konsistensi antarmuka, pengalaman pengguna, dan pengujian aplikasi.
 
-## Pengembang
-
-**Imtiyaz Khalda Akifah**
-
-Mahasiswa Teknik Informatika  
-Universitas Darussalam Gontor
-
-Bidang ketertarikan:
-- Mobile Application Development
-- UI/UX Design
-- Digital Technology
-
 GitHub: [ImtiyazKhaldaAkifah](https://github.com/ImtiyazKhaldaAkifah)
 
 ---
