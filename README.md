@@ -112,6 +112,25 @@ Jangan unggah file konfigurasi lokal yang berisi kredensial atau secret ke repos
 flutter run
 ```
 
+## 📲 Download APK Android
+
+GitHub tidak menjalankan APK langsung di browser. Workflow akan membuat APK
+setelah perubahan di-push ke branch `main`.
+
+1. Tambahkan repository Actions secrets `SUPABASE_URL` dan
+   `SUPABASE_PUBLISHABLE_KEY` di **Settings → Secrets and variables → Actions**.
+   Gunakan URL dan publishable key dari project Supabase; jangan gunakan
+   service-role key.
+2. Push perubahan ke `main`, lalu buka tab **Actions** dan pilih workflow
+   **Build Android APK**.
+3. Dari run yang berhasil, unduh artifact `beratideal-apk-main` dan ekstrak
+   `app-release.apk` dari ZIP.
+
+Untuk tautan unduhan yang menetap, buat dan push tag versi setelah workflow
+berhasil, misalnya `v1.0.0`. APK akan dilampirkan otomatis pada **Releases**.
+Di Android, unduh APK lalu izinkan instalasi dari browser atau file manager
+jika diminta.
+
 ## 👩‍💻 Meet the Team
 
 <div align="center">
