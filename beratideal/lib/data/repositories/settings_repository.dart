@@ -19,7 +19,7 @@ class SettingsRepository {
       : _box.put(SettingsKeys.targetKg, v);
 
   bool get reminderOn =>
-      _box.get(SettingsKeys.reminderOn, defaultValue: true) as bool;
+      _box.get(SettingsKeys.reminderOn, defaultValue: false) as bool;
   Future<void> setReminderOn(bool v) => _box.put(SettingsKeys.reminderOn, v);
 
   int get reminderHour =>

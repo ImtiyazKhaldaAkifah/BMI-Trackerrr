@@ -1,18 +1,57 @@
 import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/formatters.dart';
 import '../../../core/utils/validators.dart';
+import '../../../data/models/weight_entry.dart';
 import '../../../widgets/app_card.dart';
 import '../../../widgets/info_row.dart';
 import '../../../widgets/notice_box.dart';
+import '../../bmi/viewmodel/bmi_viewmodel.dart';
 import '../../bmi/view/log_weight_page.dart';
 import '../viewmodel/trend_viewmodel.dart';
 
 class TrendPage extends StatelessWidget {
   const TrendPage({super.key});
+
+  Future<void> _editEntry(BuildContext context, WeightEntry entry) async {
+    await Navigator.of(context).push(
+      MaterialPageRoute<void>(builder: (_) => LogWeightPage(entry: entry)),
+    );
+  }
+
+  Future<void> _deleteEntry(BuildContext context, WeightEntry entry) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('Hapus catatan?'),
+        content: Text('Catatan tanggal ${Fmt.date(entry.date)} akan dihapus.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Batal'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            style: TextButton.styleFrom(foregroundColor: AppColors.danger),
+            child: const Text('Hapus'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !context.mounted) return;
+    try {
+      await context.read<BmiViewModel>().deleteEntry(entry.id);
+    } on PostgrestException catch (error) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Gagal menghapus catatan: ${error.message}')),
+      );
+    }
+  }
 
   Future<void> _editTarget(BuildContext context, TrendViewModel vm) async {
     final result = await showDialog<_TargetResult>(
@@ -162,9 +201,23 @@ class TrendPage extends StatelessWidget {
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                             ),
-                      trailing: Text(
-                        '${Fmt.kg(history[i].weightKg)} kg',
-                        style: const TextStyle(fontWeight: FontWeight.w700),
+                      onTap: () => _editEntry(context, history[i]),
+                      trailing: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Text(
+                            '${Fmt.kg(history[i].weightKg)} kg',
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                          IconButton(
+                            tooltip: 'Hapus catatan',
+                            onPressed: () => _deleteEntry(context, history[i]),
+                            icon: const Icon(
+                              Icons.delete_outline,
+                              color: AppColors.danger,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ],

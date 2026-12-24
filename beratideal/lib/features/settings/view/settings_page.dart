@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/constants/app_constants.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/formatters.dart';
+import '../../bmi/view/profile_page.dart';
 import '../../../providers/nav_provider.dart';
 import '../../../widgets/standard_selector.dart';
 import '../viewmodel/settings_viewmodel.dart';
@@ -21,7 +23,40 @@ class SettingsPage extends StatelessWidget {
       context: context,
       initialTime: vm.reminderTime,
     );
-    if (t != null) await vm.setReminderTime(t);
+    if (t != null) {
+      try {
+        await vm.setReminderTime(t);
+      } on PlatformException catch (error) {
+        if (!context.mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Gagal mengatur pengingat: ${error.message}')),
+        );
+      }
+    }
+  }
+
+  Future<void> _toggleReminder(
+    BuildContext context,
+    SettingsViewModel vm,
+    bool enabled,
+  ) async {
+    try {
+      final saved = await vm.setReminderOn(enabled);
+      if (!context.mounted || saved) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'Izin notifikasi belum diberikan. Aktifkan izin notifikasi untuk '
+            'menggunakan pengingat.',
+          ),
+        ),
+      );
+    } on PlatformException catch (error) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Gagal mengatur pengingat: ${error.message}')),
+      );
+    }
   }
 
   Future<void> _exportCsv(BuildContext context, SettingsViewModel vm) async {
@@ -108,7 +143,29 @@ class SettingsPage extends StatelessWidget {
     );
     if (ok == true) {
       nav.setIndex(0);
-      await vm.resetAll();
+      try {
+        await vm.resetAll();
+      } on PostgrestException catch (error) {
+        if (!context.mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(
+            content: Text(
+              'Gagal menghapus data dari Supabase: ${error.message}',
+            ),
+          ),
+        );
+      }
+    }
+  }
+
+  Future<void> _signOut(BuildContext context) async {
+    try {
+      await Supabase.instance.client.auth.signOut();
+    } on AuthException catch (error) {
+      if (!context.mounted) return;
+      ScaffoldMessenger.of(
+        context,
+      ).showSnackBar(SnackBar(content: Text('Gagal keluar: ${error.message}')));
     }
   }
 
@@ -121,6 +178,14 @@ class SettingsPage extends StatelessWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 16, 16, 24),
         children: [
+          _Tile(
+            icon: Icons.person_outline,
+            title: 'Profil saya',
+            subtitle: 'Lihat dan ubah data profil',
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => const ProfilePage()),
+            ),
+          ),
           Container(
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(
@@ -171,7 +236,10 @@ class SettingsPage extends StatelessWidget {
             title: 'Pengingat catat berat',
             subtitle: vm.reminderLabel,
             onTap: vm.reminderOn ? () => _pickTime(context, vm) : null,
-            trailing: Switch(value: vm.reminderOn, onChanged: vm.setReminderOn),
+            trailing: Switch(
+              value: vm.reminderOn,
+              onChanged: (enabled) => _toggleReminder(context, vm, enabled),
+            ),
           ),
           _Tile(
             icon: Icons.download,
@@ -196,10 +264,16 @@ class SettingsPage extends StatelessWidget {
             onTap: () => _showText(
               context,
               'Tentang BeratIdeal',
-              'BeratIdeal versi 1.0.0\n\nAplikasi offline untuk memantau IMT, '
+              'BeratIdeal versi 1.0.0\n\nAplikasi untuk memantau IMT, '
                   'rentang berat normal, dan tren berat badan. Dibuat sebagai '
                   'alat edukasi, bukan alat diagnosis medis.',
             ),
+          ),
+          _Tile(
+            icon: Icons.logout,
+            title: 'Keluar akun',
+            subtitle: 'Keluar dari akun BeratIdeal ini',
+            onTap: () => _signOut(context),
           ),
           const SizedBox(height: 4),
           _Tile(

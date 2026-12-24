@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/constants/app_constants.dart';
 import '../../../core/constants/bmi_standard.dart';
@@ -43,14 +44,25 @@ class _OnboardingPageState extends State<OnboardingPage> {
     if (!_formKey.currentState!.validate()) return;
     final vm = context.read<BmiViewModel>();
     setState(() => _saving = true);
-    await vm.completeOnboarding(
-      name: _name.text,
-      gender: _gender,
-      age: int.parse(_age.text.trim()),
-      heightCm: Fmt.parseDecimal(_height.text)!,
-      weightKg: Fmt.parseDecimal(_weight.text)!,
-      standard: _standard,
-    );
+    try {
+      await vm.completeOnboarding(
+        name: _name.text,
+        gender: _gender,
+        age: int.parse(_age.text.trim()),
+        heightCm: Fmt.parseDecimal(_height.text)!,
+        weightKg: Fmt.parseDecimal(_weight.text)!,
+        standard: _standard,
+      );
+    } on PostgrestException catch (error) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Gagal menyimpan data ke Supabase: ${error.message}'),
+        ),
+      );
+    } finally {
+      if (mounted) setState(() => _saving = false);
+    }
     // Setelah profil tersimpan, AppRoot otomatis pindah ke Beranda.
   }
 
@@ -138,7 +150,7 @@ class _OnboardingPageState extends State<OnboardingPage> {
                             ),
                             SizedBox(width: 6),
                             Text(
-                              'Data tersimpan di perangkatmu',
+                              'Data disimpan di akun dan dicache di perangkat',
                               style: TextStyle(
                                 fontSize: 12,
                                 color: AppColors.textMuted,

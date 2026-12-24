@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # BERATIDEAL
 ### Aplikasi Pemantauan Indeks Massa Tubuh dan Perkembangan Kesehatan
 
@@ -139,3 +140,40 @@ GitHub: [ImtiyazKhaldaAkifah](https://github.com/ImtiyazKhaldaAkifah)
 Dikembangkan dengan Flutter.
 
 </div>
+=======
+# BeratIdeal
+
+Aplikasi Flutter untuk memantau IMT, tren berat badan, dan kebiasaan sehat.
+
+## Fitur
+
+- Login/daftar, profil, dan sinkronisasi riwayat berat dengan Supabase.
+- Info gizi produk makanan kemasan dari Open Food Facts.
+- Pengingat lokal mingguan untuk mencatat berat; waktu dapat diatur di
+  Pengaturan.
+- Penyimpanan lokal per akun dan ekspor riwayat ke CSV.
+
+Data gizi Open Food Facts berasal dari kontribusi komunitas; periksa label
+kemasan untuk informasi terbaru dan akurat.
+
+## Menjalankan aplikasi dengan Supabase
+
+1. Jalankan `supabase/schema.sql` melalui Supabase SQL Editor.
+2. Salin `supabase_config.example.json` menjadi `supabase_config.json` di
+   folder yang sama dengan `pubspec.yaml`.
+3. Isi `SUPABASE_URL` dan `SUPABASE_PUBLISHABLE_KEY` dari dashboard Supabase.
+   Jangan gunakan atau commit secret/service-role key.
+4. Jalankan:
+
+   ```sh
+   flutter run --dart-define-from-file=supabase_config.json
+   ```
+
+`supabase_config.json` diabaikan oleh Git. Jangan menghapus aturan tersebut.
+
+## Build APK
+
+```sh
+flutter build apk --release --dart-define-from-file=supabase_config.json
+```
+>>>>>>> bd0c84b (Update aplikasi Beratideal)

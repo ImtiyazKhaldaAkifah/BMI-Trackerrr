@@ -32,6 +32,10 @@ migrate_working_dir/
 .pub/
 /build/
 /coverage/
+.env
+.env.*
+!.env.example
+supabase_config.json
 
 # Symbolication related
 app.*.symbols
@@ -46,3 +50,6 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# Supabase credentials
+supabase_config.json

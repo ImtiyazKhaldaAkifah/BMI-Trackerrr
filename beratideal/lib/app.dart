@@ -2,8 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:provider/provider.dart';
 
+import 'app_user_scope.dart';
+import 'core/config/supabase_config.dart';
 import 'core/constants/app_constants.dart';
 import 'core/theme/app_theme.dart';
+import 'features/auth/view/auth_gate.dart';
+import 'features/auth/view/auth_page.dart';
+import 'features/auth/view/supabase_setup_page.dart';
 import 'features/bmi/view/dashboard_page.dart';
 import 'features/bmi/view/onboarding_page.dart';
 import 'features/bmi/view/splash_page.dart';
@@ -18,6 +23,18 @@ class BeratIdealApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (!SupabaseConfig.isConfigured) return const SupabaseSetupPage();
+
+    return AuthGate(
+      unauthenticatedBuilder: (_) => _materialApp(home: const AuthPage()),
+      authenticatedBuilder: (_, userId) => AppUserScope(
+        userId: userId,
+        child: _materialApp(home: const AppRoot()),
+      ),
+    );
+  }
+
+  Widget _materialApp({required Widget home}) {
     return MaterialApp(
       title: AppTexts.appName,
       debugShowCheckedModeBanner: false,
@@ -29,7 +46,7 @@ class BeratIdealApp extends StatelessWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      home: const AppRoot(),
+      home: home,
     );
   }
 }

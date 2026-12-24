@@ -3,6 +3,9 @@ import 'package:provider/provider.dart';
 
 import '../../../core/theme/app_theme.dart';
 import '../../../widgets/notice_box.dart';
+import '../../../data/repositories/open_food_facts_repository.dart';
+import '../../nutrition/view/nutrition_page.dart';
+import '../../nutrition/viewmodel/nutrition_viewmodel.dart';
 import '../../bmi/viewmodel/bmi_viewmodel.dart';
 import '../viewmodel/recommendation_viewmodel.dart';
 
@@ -154,6 +157,19 @@ class RecommendationPage extends StatelessWidget {
           const SizedBox(height: 16),
           const Text('Saran makanan lokal', style: AppText.heading),
           const SizedBox(height: 8),
+          OutlinedButton.icon(
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => ChangeNotifierProvider(
+                  create: (_) => NutritionViewModel(OpenFoodFactsRepository()),
+                  child: const NutritionPage(),
+                ),
+              ),
+            ),
+            icon: const Icon(Icons.search),
+            label: const Text('Cari info gizi makanan kemasan'),
+          ),
+          const SizedBox(height: 10),
           for (final tip in vm.tips) ...[
             Container(
               decoration: BoxDecoration(

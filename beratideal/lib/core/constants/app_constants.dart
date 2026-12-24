@@ -33,5 +33,7 @@ class AppTexts {
       'kondisi khusus seperti kehamilan, usia lanjut, atau penyakit tertentu. '
       'Jika kamu memiliki kondisi kesehatan, sedang hamil, atau berat badanmu '
       'berubah drastis, konsultasikan dengan tenaga kesehatan.\n\n'
-      'Semua data tersimpan di perangkatmu dan tidak dikirim ke mana pun.';
+      'Profil dan riwayat berat disimpan pada akun Supabase-mu dan dicache '
+      'secara lokal di perangkat. Jangan masukkan informasi yang tidak '
+      'diperlukan untuk pemantauan berat badan.';
 }

@@ -1,5 +1,5 @@
 name: beratideal
-description: "BeratIdeal - aplikasi offline untuk menghitung IMT, berat ideal, dan tren berat badan. Alat edukasi, bukan alat diagnosis medis."
+description: "BeratIdeal - aplikasi untuk menghitung IMT, berat ideal, dan tren berat badan. Alat edukasi, bukan alat diagnosis medis."
 publish_to: 'none'
 version: 1.0.0+1
 
@@ -26,6 +26,12 @@ dependencies:
   intl: any
 
   cupertino_icons: ^1.0.8
+  supabase_flutter: ^2.18.6
+  google_fonts: 9.0.0
+  http: ^1.7.0
+  flutter_local_notifications: ^23.2.0
+  timezone: ^0.11.2
+  flutter_timezone: ^5.1.1
 
 dev_dependencies:
   flutter_test:
