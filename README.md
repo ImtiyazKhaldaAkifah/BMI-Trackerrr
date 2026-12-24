@@ -112,15 +112,27 @@ Jangan unggah file konfigurasi lokal yang berisi kredensial atau secret ke repos
 flutter run
 ```
 
-## 👩‍💻 Development Team
+## 👩‍💻 Meet the Team
 
-BeratIdeal dikembangkan melalui kolaborasi tim dengan pembagian kontribusi dalam proses perancangan, pengembangan, dan penyempurnaan aplikasi.
+<div align="center">
 
-| Name | Role |
-|---|---|
-| **Imtiyaz Khalda Akifah** | Full-Stack Developer |
-| **Najwa Thahira Suherman** | Development Team |
-| **Zharifah Zahra** | Development Team |
+**The People Behind BeratIdeal**
+
+*Building healthier habits through technology.*
+
+<br/>
+
+| Team Member | Professional Role |
+|:---:|:---|
+| **Imtiyaz Khalda Akifah** | Co-Founder & Full-Stack Developer |
+| **Najwa Thahira Suherman** | Co-Founder & Mobile App Developer |
+| **Zharifah Zahra** | Co-Founder & UI/UX Designer |
+
+<br/>
+
+*Three minds, one mission — making health monitoring smarter and easier.*
+
+</div>
 
 ## 🎯 Project Goals
 
