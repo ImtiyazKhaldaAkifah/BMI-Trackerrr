@@ -11,6 +11,7 @@ class OpenFoodFactsRepository {
     : _client = client ?? http.Client();
 
   final http.Client _client;
+  static const _retryableStatusCodes = {502, 503, 504};
 
   Future<List<FoodProduct>> search(String query) async {
     final uri = Uri.https('world.openfoodfacts.org', '/cgi/search.pl', {
@@ -26,15 +27,7 @@ class OpenFoodFactsRepository {
 
     late final http.Response response;
     try {
-      response = await _client
-          .get(
-            uri,
-            headers: const {
-              'User-Agent': 'BeratIdeal/1.0 (mobile app)',
-              'Accept': 'application/json',
-            },
-          )
-          .timeout(const Duration(seconds: 15));
+      response = await _getWithRetry(uri);
     } on TimeoutException {
       throw const FoodApiException(
         'Pencarian melewati batas waktu. Periksa koneksi lalu coba lagi.',
@@ -76,6 +69,26 @@ class OpenFoodFactsRepository {
         .map(FoodProduct.fromJson)
         .where((product) => product.name.isNotEmpty)
         .toList(growable: false);
+  }
+
+  Future<http.Response> _getWithRetry(Uri uri) async {
+    for (var attempt = 0; ; attempt++) {
+      final response = await _client
+          .get(
+            uri,
+            headers: const {
+              'User-Agent': 'BeratIdeal/1.0 (mobile app)',
+              'Accept': 'application/json',
+            },
+          )
+          .timeout(const Duration(seconds: 15));
+
+      if (!_retryableStatusCodes.contains(response.statusCode) || attempt >= 2) {
+        return response;
+      }
+
+      await Future<void>.delayed(Duration(milliseconds: 500 * (attempt + 1)));
+    }
   }
 
   void dispose() => _client.close();

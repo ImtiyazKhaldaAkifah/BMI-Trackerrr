@@ -44,6 +44,32 @@ void main() {
     expect(products.single.nutrients.first.value, 60);
   });
 
+  test('search retries temporary service errors', () async {
+    var attempts = 0;
+    final repository = OpenFoodFactsRepository(
+      client: MockClient((_) async {
+        attempts++;
+        if (attempts == 1) {
+          return http.Response('temporarily unavailable', 503);
+        }
+        return http.Response(
+          jsonEncode({
+            'products': [
+              {'product_name': 'Susu UHT'},
+            ],
+          }),
+          200,
+        );
+      }),
+    );
+    addTearDown(repository.dispose);
+
+    final products = await repository.search('susu');
+
+    expect(attempts, 2);
+    expect(products.single.name, 'Susu UHT');
+  });
+
   test('search reports API failures explicitly', () async {
     final repository = OpenFoodFactsRepository(
       client: MockClient((_) async => http.Response('unavailable', 503)),
