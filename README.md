@@ -1,123 +1,153 @@
-# BERATIDEAL
-### Aplikasi Pemantauan Indeks Massa Tubuh dan Perkembangan Kesehatan
+# ⚖️ BeratIdeal
 
-BeratIdeal merupakan aplikasi berbasis mobile yang dikembangkan menggunakan Flutter untuk membantu pengguna memahami Indeks Massa Tubuh (IMT), memperoleh informasi dan rekomendasi kesehatan, serta memantau perkembangan secara berkala.
+<div align="center">
+
+### Smart BMI Tracker & Personal Health Companion
+
+</div>
+Aplikasi pemantauan Indeks Massa Tubuh (IMT), pengelolaan berat badan, dan informasi kesehatan berbasis mobile.
+Aplikasi pemantauan Indeks Massa Tubuh (IMT), pengelolaan berat badan, dan informasi kesehatan berbasis mobile untuk membantu pengguna memahami serta memantau kondisi tubuh secara lebih mudah.
+</p>
 
 ---
 
-## Tentang Proyek
+## ✨ Overview
 
-BeratIdeal dirancang sebagai solusi digital yang menggabungkan pemantauan IMT dan penyajian informasi kesehatan dalam satu aplikasi.
+**BeratIdeal** adalah aplikasi mobile berbasis Flutter yang dirancang untuk membantu pengguna memantau kondisi tubuh melalui perhitungan Indeks Massa Tubuh (IMT), pencatatan berat badan, serta penyediaan informasi dan rekomendasi kesehatan.
 
-Pengembangan aplikasi ini berfokus pada kemudahan penggunaan, tampilan antarmuka yang intuitif, serta pengelolaan fitur yang terstruktur agar pengguna dapat mengakses informasi dengan lebih mudah.
+Dikembangkan dengan pendekatan *user-centered design*, BeratIdeal menggabungkan teknologi mobile dan pengelolaan data untuk menghadirkan pengalaman pemantauan kesehatan yang praktis, informatif, dan mudah digunakan.
 
-## Fitur dan Modul
+## 🚀 Key Features
 
-| Modul | Deskripsi |
+| Feature | Description |
 |---|---|
-| Dashboard | Halaman utama untuk mengakses informasi aplikasi. |
-| BMI / IMT | Modul pengelolaan informasi Indeks Massa Tubuh. |
-| Rekomendasi | Modul penyajian rekomendasi terkait kesehatan. |
-| Tren | Modul visualisasi perkembangan IMT. |
-| Pengaturan | Modul pengelolaan preferensi aplikasi. |
+| 📊 BMI Tracker | Menghitung dan memantau Indeks Massa Tubuh (IMT). |
+| ⚖️ Weight Monitoring | Mencatat dan memantau perubahan berat badan. |
+| 📈 Progress Tracking | Menampilkan perkembangan berat badan dalam bentuk visualisasi. |
+| 🥗 Nutrition Information | Menyediakan informasi terkait nutrisi dan makanan. |
+| 💡 Health Recommendations | Memberikan rekomendasi berdasarkan informasi kondisi tubuh. |
+| 👤 User Profile | Mengelola informasi dan profil pengguna. |
+| 🔐 Authentication | Mendukung autentikasi dan pengelolaan akun pengguna. |
+| 🔔 Notifications | Mendukung pengingat dan notifikasi aplikasi. |
 
-## Teknologi yang Digunakan
+## 🛠️ Tech Stack
 
-- **Flutter** — Framework pengembangan aplikasi mobile.
-- **Dart** — Bahasa pemrograman utama.
-- **Provider** — Pengelolaan state aplikasi.
-- **Material Design** — Komponen dan sistem desain antarmuka.
-- **Flutter Localizations** — Dukungan lokalisasi aplikasi.
+Teknologi yang digunakan dalam pengembangan BeratIdeal:
 
-## Struktur Proyek
+- **Frontend:** Flutter & Dart
+- **Backend / Database:** Supabase
+- **API Integration:** Open Food Facts
+- **Architecture:** Repository Pattern
+- **Development Tools:** Visual Studio Code, Android Studio & Git
 
-Proyek menggunakan pendekatan pemisahan fitur untuk menjaga kode tetap terorganisasi dan memudahkan pengembangan selanjutnya.
+## 📱 Application Preview
+
+> Screenshots aplikasi dapat ditambahkan di bagian ini.
+
+<!-- Tambahkan screenshot aplikasi di sini -->
+
+## 🏗️ Project Structure
 
 ```text
 beratideal/
-│
+├── android/
 ├── lib/
 │   ├── core/
 │   │   ├── constants/
-│   │   └── theme/
-│   │
+│   │   ├── theme/
+│   │   └── config/
 │   ├── data/
-│   │
+│   │   ├── models/
+│   │   ├── repositories/
+│   │   └── services/
 │   ├── features/
+│   │   ├── auth/
 │   │   ├── bmi/
-│   │   │   ├── view/
-│   │   │   └── viewmodel/
-│   │   │
+│   │   ├── nutrition/
 │   │   ├── recommendation/
-│   │   │   └── view/
-│   │   │
 │   │   ├── settings/
-│   │   │   └── view/
-│   │   │
 │   │   └── trend/
-│   │       └── view/
-│   │
-│   ├── providers/
 │   ├── widgets/
 │   ├── app.dart
 │   └── main.dart
-│
+├── supabase/
 ├── test/
-├── android/
-├── ios/
 ├── pubspec.yaml
 └── README.md
 ```
 
-## Persyaratan Sistem
+## ⚙️ Installation & Setup
 
-Sebelum menjalankan proyek, pastikan perangkat pengembangan telah memiliki:
+Ikuti langkah berikut untuk menjalankan project secara lokal.
 
-- Flutter SDK
-- Dart SDK
-- Visual Studio Code atau Android Studio
-- Android Emulator atau perangkat Android fisik
-
-## Instalasi dan Menjalankan Proyek
-
-**1. Clone repository**
+**1. Clone Repository**
 
 ```bash
 git clone https://github.com/ImtiyazKhaldaAkifah/BMI-Trackerrr.git
 ```
 
-**2. Masuk ke direktori proyek**
+**2. Masuk ke Direktori Project**
 
 ```bash
-cd BMI-Trackerrr
+cd BMI-Trackerrr/beratideal
 ```
 
-**3. Instal seluruh dependensi**
+**3. Install Dependencies**
 
 ```bash
 flutter pub get
 ```
 
-**4. Jalankan aplikasi**
+**4. Configure Supabase**
+
+Buat file konfigurasi `supabase_config.json` berdasarkan template `supabase_config.example.json`.
+
+Isi konfigurasi dengan URL dan publishable key dari project Supabase milikmu.
+
+Jangan unggah file konfigurasi lokal yang berisi kredensial atau secret ke repository publik.
+
+**5. Run Application**
 
 ```bash
 flutter run
 ```
 
-## Status Pengembangan
+## 👩‍💻 Development Team
 
-BeratIdeal masih dalam tahap pengembangan. Penyempurnaan dilakukan secara bertahap dengan berfokus pada fungsionalitas, konsistensi antarmuka, pengalaman pengguna, dan pengujian aplikasi.
+BeratIdeal dikembangkan melalui kolaborasi tim dengan pembagian kontribusi dalam proses perancangan, pengembangan, dan penyempurnaan aplikasi.
 
-GitHub: [ImtiyazKhaldaAkifah](https://github.com/ImtiyazKhaldaAkifah)
+| Name | Role |
+|---|---|
+| **Imtiyaz Khalda Akifah** | Full-Stack Developer |
+| **Najwa Thahira Suherman** | Development Team |
+| **Zharifah Zahra** | Development Team |
+
+## 🎯 Project Goals
+
+BeratIdeal bertujuan untuk:
+
+- Meningkatkan kesadaran pengguna terhadap kondisi dan perkembangan berat badan.
+- Mempermudah pemantauan Indeks Massa Tubuh secara berkala.
+- Menyediakan informasi kesehatan dan nutrisi dalam satu platform.
+- Menghadirkan solusi digital yang praktis dan mudah diakses.
+
+## 📌 Development Status
+
+**Currently in Development**
+
+Pengembangan BeratIdeal dilakukan secara bertahap dengan fokus pada peningkatan fungsionalitas, stabilitas aplikasi, pengalaman pengguna, dan integrasi layanan backend.
+
+## 🤝 Contributions
+
+Saran, masukan, dan ide pengembangan sangat terbuka untuk membantu meningkatkan kualitas aplikasi BeratIdeal.
+
+## 📄 License
+
+This project is developed for educational and development purposes.
 
 ---
 
-<div align="center">
-
-**BERATIDEAL**
-
-*Membangun pengalaman digital untuk pemantauan kesehatan yang lebih mudah.*
-
-Dikembangkan dengan Flutter.
-
-</div>
+<p align="center">
+  <b>BeratIdeal</b><br/>
+  Building healthier habits through technology. 💚
+</p>
