@@ -5,7 +5,6 @@
 ### Smart BMI Tracker & Personal Health Companion
 
 </div>
-Aplikasi pemantauan Indeks Massa Tubuh (IMT), pengelolaan berat badan, dan informasi kesehatan berbasis mobile.
 Aplikasi pemantauan Indeks Massa Tubuh (IMT), pengelolaan berat badan, dan informasi kesehatan berbasis mobile untuk membantu pengguna memahami serta memantau kondisi tubuh secara lebih mudah.
 </p>
 
