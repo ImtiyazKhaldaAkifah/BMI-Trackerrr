@@ -95,24 +95,84 @@ class _AppRootState extends State<AppRoot> {
 class HomeShell extends StatelessWidget {
   const HomeShell({super.key});
 
+  static const _pages = [
+    DashboardPage(),
+    TrendPage(),
+    RecommendationPage(),
+    SettingsPage(),
+  ];
+
   @override
   Widget build(BuildContext context) {
     final nav = context.watch<NavProvider>();
 
-    return Scaffold(
-      body: IndexedStack(
-        index: nav.index,
-        children: const [
-          DashboardPage(),
-          TrendPage(),
-          RecommendationPage(),
-          SettingsPage(),
-        ],
-      ),
-      bottomNavigationBar: _CustomBottomNavigation(
-        currentIndex: nav.index,
-        onTap: nav.setIndex,
-      ),
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final content = IndexedStack(index: nav.index, children: _pages);
+
+        // Layar lebar (tablet / landscape): navigation rail di sisi kiri.
+        if (constraints.maxWidth >= 600) {
+          return Scaffold(
+            body: Row(
+              children: [
+                _HomeNavigationRail(
+                  currentIndex: nav.index,
+                  onTap: nav.setIndex,
+                ),
+                const VerticalDivider(width: 1),
+                Expanded(child: content),
+              ],
+            ),
+          );
+        }
+
+        // Layar sempit (ponsel): bottom navigation.
+        return Scaffold(
+          body: content,
+          bottomNavigationBar: _CustomBottomNavigation(
+            currentIndex: nav.index,
+            onTap: nav.setIndex,
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _HomeNavigationRail extends StatelessWidget {
+  const _HomeNavigationRail({required this.currentIndex, required this.onTap});
+
+  final int currentIndex;
+  final ValueChanged<int> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    return NavigationRail(
+      selectedIndex: currentIndex,
+      onDestinationSelected: onTap,
+      labelType: NavigationRailLabelType.all,
+      destinations: const [
+        NavigationRailDestination(
+          icon: Icon(Icons.home_outlined),
+          selectedIcon: Icon(Icons.home),
+          label: Text('Beranda'),
+        ),
+        NavigationRailDestination(
+          icon: Icon(Icons.show_chart),
+          selectedIcon: Icon(Icons.show_chart),
+          label: Text('Tren'),
+        ),
+        NavigationRailDestination(
+          icon: Icon(Icons.lightbulb_outline),
+          selectedIcon: Icon(Icons.lightbulb),
+          label: Text('Saran'),
+        ),
+        NavigationRailDestination(
+          icon: Icon(Icons.settings_outlined),
+          selectedIcon: Icon(Icons.settings),
+          label: Text('Pengaturan'),
+        ),
+      ],
     );
   }
 }

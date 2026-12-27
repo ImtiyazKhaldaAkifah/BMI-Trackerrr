@@ -1,0 +1,13 @@
+# Repo-level ignores
+.claude/
+.env
+.env.*
+!.env.example
+
+# Flutter build artifacts (also ignored by beratideal/.gitignore)
+**/build/
+.dart_tool/
+
+# Local IDE state
+.idea/
+.vscode/
